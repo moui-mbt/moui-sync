@@ -69,4 +69,22 @@ gh workflow run sync.yml -R moui-mbt/moui-sync
 
 ## 当前状态
 
-初始同步尚未完成；首次运行通过后在此更新逐仓结果。
+**2026-12-19 首次同步通过**：workflow run `50482597660`（`workflow_dispatch`）在 4m16s 内完成；GitHub 公开仓库发现返回 13 个仓库，GitCode 逐仓写入并校验全部 `OK`。
+
+| GitHub `moui-mbt/` | GitCode `moui-mbt/` | Branches | Tags | 结果 |
+| --- | --- | ---: | ---: | --- |
+| `.github` | `dotgithub` | 1 | 0 | OK |
+| `deepseek-harness-desktop` | `deepseek-harness-desktop` | 1 | 1 | OK |
+| `mo_creative` | `mo_creative` | 52 | 2 | OK |
+| `mo_nexus` | `mo_nexus` | 7 | 0 | OK |
+| `momark` | `momark` | 2 | 2 | OK |
+| `mooffice` | `mooffice` | 1 | 0 | OK |
+| `mospace` | `mospace` | 1 | 0 | OK |
+| `moui_3d` | `moui_3d` | 1 | 0 | OK |
+| `moui_example` | `moui_example` | 1 | 0 | OK |
+| `moui_sun` | `moui_sun` | 3 | 1 | OK |
+| `moui_tui` | `moui_tui` | 3 | 0 | OK |
+| `moui_wgpu` | `moui_wgpu` | 1 | 1 | OK |
+| `moui-sync` | `moui-sync` | 1 | 0 | OK |
+
+独立复核：逐仓用 `git ls-remote --heads --tags` 对比 GitHub 与 GitCode，13/13 refs 集合一致。首次运行产物为 artifact `sync-report-50482597660`（`results.jsonl`、`status.json`、`summary.md`）。
