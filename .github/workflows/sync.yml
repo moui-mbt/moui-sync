@@ -1,0 +1,35 @@
+name: Sync moui-mbt repositories to GitCode
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitcode-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout control repository
+        uses: actions/checkout@v4
+
+      - name: Sync branches and tags to GitCode
+        env:
+          GITCODE_SYNC_TOKEN: ${{ secrets.GITCODE_SYNC_TOKEN }}
+          SYNC_REPORT_DIR: ${{ github.workspace }}/sync-report
+        run: bash scripts/sync-gitcode.sh
+
+      - name: Upload sync report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-report-${{ github.run_id }}
+          path: sync-report
+          if-no-files-found: ignore

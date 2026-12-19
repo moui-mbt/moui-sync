@@ -1,0 +1,61 @@
+{
+  "organization": "moui-mbt",
+  "refs_only": true,
+  "repos": [
+    {
+      "github": ".github",
+      "gitcode": "dotgithub",
+      "note": "GitCode 把仓库路径规范化为 dotgithub"
+    },
+    {
+      "github": "deepseek-harness-desktop",
+      "gitcode": "deepseek-harness-desktop",
+      "note": "GitHub 源仓库已 archived，仍按要求镜像"
+    },
+    {
+      "github": "mo_creative",
+      "gitcode": "mo_creative"
+    },
+    {
+      "github": "mo_nexus",
+      "gitcode": "mo_nexus"
+    },
+    {
+      "github": "momark",
+      "gitcode": "momark"
+    },
+    {
+      "github": "mooffice",
+      "gitcode": "mooffice"
+    },
+    {
+      "github": "mospace",
+      "gitcode": "mospace"
+    },
+    {
+      "github": "moui_3d",
+      "gitcode": "moui_3d"
+    },
+    {
+      "github": "moui_example",
+      "gitcode": "moui_example"
+    },
+    {
+      "github": "moui_sun",
+      "gitcode": "moui_sun"
+    },
+    {
+      "github": "moui_tui",
+      "gitcode": "moui_tui"
+    },
+    {
+      "github": "moui_wgpu",
+      "gitcode": "moui_wgpu"
+    },
+    {
+      "github": "moui-sync",
+      "gitcode": "moui-sync",
+      "note": "同步控制仓自身也镜像到 GitCode"
+    }
+  ]
+}
